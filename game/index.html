@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Echo Atlas: Twin Postcards — Spot the Difference</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #171233 radial-gradient(1100px 620px at 50% -10%, #3a2a7a 0%, #171233 62%);
+    color: #fff7e8;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 10px; overflow: hidden;
+  }
+  #wrap { width: min(1280px, 100%); }
+  canvas {
+    display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+    border-radius: 18px; box-shadow: 0 24px 70px rgba(0,0,0,.55), 0 0 0 3px rgba(255,209,102,.35);
+    touch-action: manipulation; cursor: crosshair; background: #241a52;
+  }
+  #bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center;
+    margin-top: 10px; font-size: 14px; color: #d9d2ff;
+  }
+  #bar button {
+    font: inherit; font-weight: 700; color: #241a52; background: #ffd166;
+    border: 0; border-radius: 999px; padding: 7px 16px; cursor: pointer;
+  }
+  #bar button:hover { background: #ffe08a; }
+  #bar .sep { opacity: .45; }
+  kbd { background: #2e2370; border: 1px solid #5748b8; border-bottom-width: 3px; border-radius: 5px; padding: 0 6px; font-family: inherit; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720" aria-label="Echo Atlas twin postcards spot the difference game"></canvas>
+  <div id="bar">
+    <button id="btn-start" type="button">Start campaign</button>
+    <button id="btn-hint" type="button">Hint (H)</button>
+    <button id="btn-pause" type="button">Pause (P)</button>
+    <button id="btn-help" type="button">Help (?)</button>
+    <button id="btn-mute" type="button">Sound: on (M)</button>
+    <span class="sep">|</span>
+    <span>Click either postcard where they differ. Keys: <kbd>←↑↓→</kbd> crosshair, <kbd>Enter</kbd> mark, <kbd>1/2/3</kbd> difficulty</span>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
